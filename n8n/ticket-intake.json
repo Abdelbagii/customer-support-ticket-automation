@@ -1,0 +1,57 @@
+{
+  "name": "Customer support ticket intake",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-ticket",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "intake",
+      "name": "Ticket webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "customer-support-ticket"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8000/tickets",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({subject: $json.body.subject, message: $json.body.message}) }}",
+        "options": {}
+      },
+      "id": "route",
+      "name": "Classify and persist",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Ticket webhook": {
+      "main": [
+        [
+          {
+            "node": "Classify and persist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,67 @@
+instruction,category
+I want to create a new account,ACCOUNT
+I forgot my login password,ACCOUNT
+How do I delete my account,ACCOUNT
+Update my profile details,ACCOUNT
+My account registration is failing,ACCOUNT
+I cannot sign into my account,ACCOUNT
+How much is the cancellation fee,CANCELLATION_FEE
+Will I pay a fee for cancelling,CANCELLATION_FEE
+Explain the cancellation charge,CANCELLATION_FEE
+What penalty applies if I cancel,CANCELLATION_FEE
+Is there a fee for cancellation,CANCELLATION_FEE
+Can you waive my cancellation fee,CANCELLATION_FEE
+Connect me to a human agent,CONTACT
+I need to talk to a customer service representative,CONTACT
+How do I contact support,CONTACT
+Can someone call me back,CONTACT
+I want to speak to your help desk,CONTACT
+Give me the support contact number,CONTACT
+When will my package arrive,DELIVERY
+Where is my shipment,DELIVERY
+What delivery options are available,DELIVERY
+My package has not arrived,DELIVERY
+How long does delivery take,DELIVERY
+Track the delivery of my parcel,DELIVERY
+I want to submit a complaint,FEEDBACK
+The service was terrible,FEEDBACK
+I have feedback about your customer service,FEEDBACK
+How do I leave a review,FEEDBACK
+I am disappointed with my experience,FEEDBACK
+I want to compliment the staff,FEEDBACK
+Please send me my invoice,INVOICE
+Download my invoice,INVOICE
+I need a tax invoice,INVOICE
+The invoice amount is incorrect,INVOICE
+Where can I view billing invoices,INVOICE
+Please issue an invoice for this purchase,INVOICE
+Subscribe me to the newsletter,NEWSLETTER
+I want to stop marketing emails,NEWSLETTER
+Remove me from the mailing list,NEWSLETTER
+How do I unsubscribe from newsletters,NEWSLETTER
+Sign me up for promotional emails,NEWSLETTER
+I no longer want your newsletter,NEWSLETTER
+I want to cancel my order,ORDER
+Can I change items in an order,ORDER
+How can I place an order,ORDER
+I ordered the wrong size,ORDER
+Please modify my order,ORDER
+I need to purchase another product,ORDER
+My payment was declined,PAYMENT
+Which payment methods are accepted,PAYMENT
+I was charged twice on my card,PAYMENT
+The card transaction failed,PAYMENT
+Can I pay by bank transfer,PAYMENT
+My payment has not gone through,PAYMENT
+I need a refund for my purchase,REFUND
+Where is my refund,REFUND
+How do I request a refund,REFUND
+I want my money back,REFUND
+Explain your refund policy,REFUND
+My refund has not been received,REFUND
+Please change my shipping address,SHIPPING_ADDRESS
+I entered the wrong delivery address,SHIPPING_ADDRESS
+Update the address on my order,SHIPPING_ADDRESS
+How do I add a shipping address,SHIPPING_ADDRESS
+Send the package to my new address,SHIPPING_ADDRESS
+My shipping postcode is incorrect,SHIPPING_ADDRESS

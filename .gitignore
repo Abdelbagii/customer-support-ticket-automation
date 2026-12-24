@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+.env
+artifacts/
+data/bitext.csv
+.pytest_cache/
