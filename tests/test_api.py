@@ -22,6 +22,8 @@ class ApiTests(unittest.TestCase):
                     url = "/tickets/" + ticket["id"]
                     self.assertEqual(client.get(url).status_code, 200)
                     self.assertEqual(client.post(url + "/draft").status_code, 200)
+                    self.assertEqual(client.patch(url + "/department", json={"department":"Returns & Refunds"}).status_code, 200)
+                    self.assertEqual(client.patch(url + "/department", json={"department":"Invalid"}).status_code, 422)
                     self.assertEqual(client.patch(url + "/status", json={"status":"Resolved"}).status_code, 200)
                     self.assertEqual(client.patch(url + "/status", json={"status":"Resolved"}).status_code, 409)
                     self.assertEqual(client.get("/stats").json()["total"], 1)

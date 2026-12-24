@@ -15,6 +15,9 @@ class TicketInput(BaseModel):
     subject: str = Field(min_length=1, max_length=200)
     message: str = Field(min_length=1, max_length=10000)
 
+class DepartmentInput(BaseModel):
+    department: str = Field(min_length=1, max_length=100)
+
 class StatusInput(BaseModel):
     status: Literal["Open", "In Progress", "Resolved"]
 
@@ -60,3 +63,12 @@ def draft_ticket(ticket_id: str):
     if not ticket:
         raise HTTPException(404, "Ticket not found")
     return generate_draft(ticket)
+
+@app.patch("/tickets/{ticket_id}/department")
+def assign_department(ticket_id: str, body: DepartmentInput):
+    try:
+        return store.assign_department(ticket_id, body.department)
+    except KeyError as exc:
+        raise HTTPException(404, "Ticket not found") from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc

@@ -1,0 +1,111 @@
+instruction,category
+"My old login no longer works after I switched phones",ACCOUNT
+"The verification email never came through so I cannot finish signing up",ACCOUNT
+"Could you remove my personal profile from your service permanently",ACCOUNT
+"I got married and need to update the name on my profile",ACCOUNT
+"I lost access to the mailbox linked to my account",ACCOUNT
+"Our office needs a separate login for the new employee",ACCOUNT
+"The reset link expires as soon as I open it",ACCOUNT
+"Please merge my duplicate customer profiles",ACCOUNT
+"I keep getting redirected to the sign in screen",ACCOUNT
+"Is it possible to move my membership to a different email",ACCOUNT
+"If I back out of tomorrow's booking will I owe a penalty",CANCEL
+"The company kept thirty dollars after I called off the reservation",CANCEL
+"Can you explain the amount deducted for terminating my booking",CANCEL
+"Before I withdraw from the reservation I need to know what it costs",CANCEL
+"Why is there a charge when I decided not to go ahead",CANCEL
+"My booking was cancelled and a penalty appeared on my statement",CANCEL
+"Do you have a grace period before a cancellation charge applies",CANCEL
+"I was billed for backing out even though I gave advance notice",CANCEL
+"Could the termination penalty be reduced given the circumstances",CANCEL
+"How do you calculate what I owe for cancelling a reservation",CANCEL
+"I keep getting automated answers and need an actual person",CONTACT
+"Can somebody from your team phone me this afternoon",CONTACT
+"Which number can I ring to get assistance",CONTACT
+"Please put me through to a live representative",CONTACT
+"Where do I go to speak with your help desk",CONTACT
+"I need a conversation rather than another chatbot message",CONTACT
+"What hours is the service hotline staffed",CONTACT
+"Can a member of staff reach out to discuss my situation",CONTACT
+"Is there a direct line to your support team",CONTACT
+"I would rather explain this to a human than use the online assistant",CONTACT
+"Do you offer same day drop off in my neighborhood",DELIVERY
+"How many business days before the parcel reaches me",DELIVERY
+"Can I choose an evening courier slot",DELIVERY
+"Is weekend dispatch available for this item",DELIVERY
+"The delivery estimate says next month and I need it sooner",DELIVERY
+"Do you have a locker collection option instead of home delivery",DELIVERY
+"Can this parcel arrive by Friday if I buy today",DELIVERY
+"What transport options are available for a bulky item",DELIVERY
+"How long does standard shipping normally take",DELIVERY
+"Can I collect the package from a pickup point",DELIVERY
+"The representative was rude throughout our conversation and I'd like to report it",FEEDBACK
+"Your staff handled my issue brilliantly and deserve recognition",FEEDBACK
+"Where can I share my experience with the company",FEEDBACK
+"I expected much better service than I received yesterday",FEEDBACK
+"Please record my dissatisfaction with how the staff treated me",FEEDBACK
+"I would like to leave a rating for my recent experience",FEEDBACK
+"The service experience did not meet the advertised standard",FEEDBACK
+"I appreciate the agent who went out of their way to help",FEEDBACK
+"How can I submit my comments about your service",FEEDBACK
+"I have a suggestion to make the customer experience less confusing",FEEDBACK
+"Our accountant needs an itemized document with the tax breakdown",INVOICE
+"Can you reissue the receipt in my company name",INVOICE
+"The VAT registration number is missing from the billing document",INVOICE
+"I cannot locate the PDF for last month's purchase",INVOICE
+"Please send the official invoice to our accounts department",INVOICE
+"The billing statement shows the wrong company details",INVOICE
+"Can I get a copy of the purchase receipt for reimbursement",INVOICE
+"My employer requires a tax document with the line items",INVOICE
+"Where do I find invoices issued for previous purchases",INVOICE
+"Would you amend the address printed on the invoice",INVOICE
+"I checked out with the wrong color and need the blue one instead",ORDER
+"Can you tell me whether my purchase has been dispatched yet",ORDER
+"I no longer need the item I bought yesterday please stop the purchase",ORDER
+"Could you add another unit before my purchase is packed",ORDER
+"I want to buy three units for my office but the website is confusing",ORDER
+"The tracking page for purchase 4821 has not changed",ORDER
+"I accidentally bought two items when I only need one",ORDER
+"I need to replace the size selection on a purchase that is still pending",ORDER
+"Could you confirm that yesterday's purchase went through",ORDER
+"Please remove the extra item from my pending order",ORDER
+"The checkout page rejects my debit card even though it has funds",PAYMENT
+"Does your store accept Apple Pay or direct bank transfers",PAYMENT
+"My bank shows two debits for a single checkout",PAYMENT
+"I received a payment error after approving the transaction",PAYMENT
+"Can I use two separate cards for one purchase",PAYMENT
+"The money left my wallet but your payment page says unsuccessful",PAYMENT
+"What currencies are accepted at checkout",PAYMENT
+"I am unable to complete the card verification step",PAYMENT
+"The transaction is stuck in pending and I cannot proceed",PAYMENT
+"Could I settle the amount using a different payment method",PAYMENT
+"I returned the item two weeks ago and the money has not come back",REFUND
+"What is the timeframe for returning my money",REFUND
+"I am not satisfied with the product and would like my money back",REFUND
+"Can you confirm whether the reimbursement has been issued",REFUND
+"I received less money back than the original purchase price",REFUND
+"How do I qualify for a reimbursement on an opened item",REFUND
+"The returned item reached your warehouse but my refund is pending",REFUND
+"Will the original payment method receive the money back",REFUND
+"I want to know the conditions for claiming my money back",REFUND
+"Please investigate why the refund never reached my bank",REFUND
+"The postcode on the parcel is wrong and needs correcting",SHIPPING
+"I moved houses after checking out can you redirect it",SHIPPING
+"Please send my next purchase to my workplace rather than home",SHIPPING
+"My address book still contains an old apartment number",SHIPPING
+"Can I save a second destination for future purchases",SHIPPING
+"There is a typo in the street name on my purchase",SHIPPING
+"I forgot to include my unit number in the delivery details",SHIPPING
+"I'd like to replace the default mailing destination",SHIPPING
+"Please update the destination before the courier collects it",SHIPPING
+"Can I set up separate home and office shipping addresses",SHIPPING
+"Stop sending promotional messages to my inbox",SUBSCRIPTION
+"I would like to join your monthly email updates",SUBSCRIPTION
+"The unsubscribe button at the bottom of your emails is broken",SUBSCRIPTION
+"Please remove my email from your mailing list",SUBSCRIPTION
+"How do I receive notices about new products and offers",SUBSCRIPTION
+"I am getting too many marketing emails and want them stopped",SUBSCRIPTION
+"Can I opt in to the weekly company bulletin",SUBSCRIPTION
+"I've withdrawn consent for promotional emails but they keep arriving",SUBSCRIPTION
+"Please add my work email to the product announcements list",SUBSCRIPTION
+"I would prefer not to receive future newsletters",SUBSCRIPTION

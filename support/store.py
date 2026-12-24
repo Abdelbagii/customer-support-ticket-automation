@@ -16,7 +16,11 @@ class Store:
                 id TEXT PRIMARY KEY, subject TEXT NOT NULL, message TEXT NOT NULL,
                 category TEXT, confidence REAL, department TEXT, priority TEXT,
                 sentiment TEXT, manual_review INTEGER, draft TEXT, status TEXT,
-                created_at TEXT, updated_at TEXT)""")
+                created_at TEXT, updated_at TEXT, suggested_department TEXT)""")
+            columns = {row[1] for row in db.execute("PRAGMA table_info(tickets)")}
+            if "suggested_department" not in columns:
+                db.execute("ALTER TABLE tickets ADD COLUMN suggested_department TEXT")
+                db.execute("UPDATE tickets SET suggested_department=department")
 
     @contextmanager
     def connection(self):
@@ -36,9 +40,9 @@ class Store:
         ticket = dict(id=str(uuid4()), subject=subject, message=message, **result,
                       status="Open", created_at=now, updated_at=now)
         columns = ("id","subject","message","category","confidence","department","priority",
-                   "sentiment","manual_review","draft","status","created_at","updated_at")
+                   "sentiment","manual_review","draft","status","created_at","updated_at","suggested_department")
         with self.connection() as db:
-            db.execute("INSERT INTO tickets VALUES (" + ",".join("?" for _ in columns) + ")",
+            db.execute("INSERT INTO tickets (" + ",".join(columns) + ") VALUES (" + ",".join("?" for _ in columns) + ")",
                        [ticket[c] for c in columns])
         return ticket
 
@@ -65,6 +69,17 @@ class Store:
                 raise ValueError("Invalid status transition")
             db.execute("UPDATE tickets SET status=?, updated_at=? WHERE id=?",
                        (status, datetime.now(timezone.utc).isoformat(), ticket_id))
+        return self.get(ticket_id)
+
+    def assign_department(self, ticket_id, department):
+        from support.triage import ROUTES
+        if department not in set(ROUTES.values()) | {"Security Review", "Manual Triage"}:
+            raise ValueError("Invalid department")
+        with self.connection() as db:
+            cursor = db.execute("UPDATE tickets SET department=?, manual_review=?, updated_at=? WHERE id=?",
+                (department, int(department == "Manual Triage"), datetime.now(timezone.utc).isoformat(), ticket_id))
+            if cursor.rowcount == 0:
+                raise KeyError(ticket_id)
         return self.get(ticket_id)
 
     def stats(self):

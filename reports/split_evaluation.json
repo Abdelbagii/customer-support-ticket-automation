@@ -1,0 +1,26 @@
+{
+  "random_stratified": {
+    "train": {
+      "rows": 19421,
+      "accuracy": 0.9967,
+      "macro_f1": 0.9967
+    },
+    "test": {
+      "rows": 4853,
+      "accuracy": 0.9942,
+      "macro_f1": 0.9947
+    }
+  },
+  "token_signature_grouped": {
+    "train": {
+      "rows": 19394,
+      "accuracy": 0.9962,
+      "macro_f1": 0.9961
+    },
+    "test": {
+      "rows": 4880,
+      "accuracy": 0.9949,
+      "macro_f1": 0.9945
+    }
+  }
+}

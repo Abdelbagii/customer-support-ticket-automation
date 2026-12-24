@@ -42,6 +42,9 @@ class CoreTests(unittest.TestCase):
             result = triage(self.model, "Refund", "Request a refund")
             created = db.create("Refund", "Request a refund", result)
             self.assertEqual(db.get(created["id"])["status"], "Open")
+            assigned = db.assign_department(created["id"], "Returns & Refunds")
+            self.assertEqual(assigned["department"], "Returns & Refunds")
+            self.assertFalse(assigned["manual_review"])
             db.change_status(created["id"], "In Progress")
             db.change_status(created["id"], "Resolved")
             self.assertEqual(db.stats()["by_status"], {"Resolved": 1})
@@ -57,6 +60,21 @@ class CoreTests(unittest.TestCase):
         ticket = {"draft": "Please share an order reference."}
         with patch.dict("os.environ", {"OLLAMA_MODEL": ""}):
             self.assertEqual(generate_draft(ticket), {"draft": ticket["draft"], "source": "template"})
+
+    def test_dataset_aliases_and_review_default(self):
+        from support.triage import ROUTES
+        class FixedModel:
+            def predict(self, text):
+                return "CANCEL", 0.99
+        self.assertEqual(ROUTES["SHIPPING"], "Logistics")
+        self.assertEqual(ROUTES["SUBSCRIPTION"], "Marketing")
+        with patch.dict("os.environ", {"TICKET_AUTO_ROUTE": "0"}):
+            result = triage(FixedModel(), "Cancellation fee", "I was billed")
+            self.assertEqual(result["department"], "Manual Triage")
+            self.assertEqual(result["suggested_department"], "Billing")
+            self.assertTrue(result["manual_review"])
+        with patch.dict("os.environ", {"TICKET_AUTO_ROUTE": "1"}):
+            self.assertEqual(triage(FixedModel(), "Cancellation fee", "I was billed")["department"], "Billing")
 
     def test_holdout(self):
         report, _ = evaluate(self.rows)

@@ -1,0 +1,492 @@
+{
+  "examples": 110,
+  "exact_normalized_overlap": 0,
+  "accuracy": 0.4818,
+  "macro_f1": 0.4672,
+  "high_confidence_coverage": 0.8909,
+  "high_confidence_accuracy": 0.5306,
+  "per_category": {
+    "ACCOUNT": {
+      "precision": 0.3333,
+      "recall": 0.4,
+      "f1": 0.3636,
+      "support": 10
+    },
+    "CANCEL": {
+      "precision": 0.5,
+      "recall": 0.1,
+      "f1": 0.1667,
+      "support": 10
+    },
+    "CONTACT": {
+      "precision": 0.8333,
+      "recall": 0.5,
+      "f1": 0.625,
+      "support": 10
+    },
+    "DELIVERY": {
+      "precision": 0.5333,
+      "recall": 0.8,
+      "f1": 0.64,
+      "support": 10
+    },
+    "FEEDBACK": {
+      "precision": 0.3333,
+      "recall": 0.4,
+      "f1": 0.3636,
+      "support": 10
+    },
+    "INVOICE": {
+      "precision": 0.5,
+      "recall": 0.3,
+      "f1": 0.375,
+      "support": 10
+    },
+    "ORDER": {
+      "precision": 0.8571,
+      "recall": 0.6,
+      "f1": 0.7059,
+      "support": 10
+    },
+    "PAYMENT": {
+      "precision": 0.7143,
+      "recall": 0.5,
+      "f1": 0.5882,
+      "support": 10
+    },
+    "REFUND": {
+      "precision": 0.4545,
+      "recall": 1.0,
+      "f1": 0.625,
+      "support": 10
+    },
+    "SHIPPING": {
+      "precision": 0.4,
+      "recall": 0.4,
+      "f1": 0.4,
+      "support": 10
+    },
+    "SUBSCRIPTION": {
+      "precision": 0.2727,
+      "recall": 0.3,
+      "f1": 0.2857,
+      "support": 10
+    }
+  },
+  "confusion_matrix": {
+    "ACCOUNT": {
+      "ACCOUNT": 4,
+      "SUBSCRIPTION": 3,
+      "SHIPPING": 2,
+      "FEEDBACK": 1
+    },
+    "CANCEL": {
+      "REFUND": 3,
+      "SUBSCRIPTION": 1,
+      "DELIVERY": 1,
+      "INVOICE": 1,
+      "FEEDBACK": 3,
+      "CANCEL": 1
+    },
+    "CONTACT": {
+      "CONTACT": 5,
+      "SUBSCRIPTION": 1,
+      "REFUND": 2,
+      "ACCOUNT": 1,
+      "FEEDBACK": 1
+    },
+    "DELIVERY": {
+      "DELIVERY": 8,
+      "SHIPPING": 1,
+      "FEEDBACK": 1
+    },
+    "FEEDBACK": {
+      "ACCOUNT": 2,
+      "PAYMENT": 2,
+      "FEEDBACK": 4,
+      "CONTACT": 1,
+      "CANCEL": 1
+    },
+    "INVOICE": {
+      "ACCOUNT": 2,
+      "SUBSCRIPTION": 3,
+      "INVOICE": 3,
+      "REFUND": 1,
+      "SHIPPING": 1
+    },
+    "ORDER": {
+      "ACCOUNT": 1,
+      "DELIVERY": 3,
+      "ORDER": 6
+    },
+    "PAYMENT": {
+      "SHIPPING": 2,
+      "PAYMENT": 5,
+      "FEEDBACK": 1,
+      "ACCOUNT": 1,
+      "REFUND": 1
+    },
+    "REFUND": {
+      "REFUND": 10
+    },
+    "SHIPPING": {
+      "DELIVERY": 2,
+      "INVOICE": 1,
+      "SHIPPING": 4,
+      "REFUND": 2,
+      "ACCOUNT": 1
+    },
+    "SUBSCRIPTION": {
+      "FEEDBACK": 1,
+      "REFUND": 3,
+      "ORDER": 1,
+      "SUBSCRIPTION": 3,
+      "INVOICE": 1,
+      "DELIVERY": 1
+    }
+  },
+  "errors": [
+    {
+      "text": "The verification email never came through so I cannot finish signing up",
+      "expected": "ACCOUNT",
+      "predicted": "SUBSCRIPTION",
+      "score": 0.8837
+    },
+    {
+      "text": "Could you remove my personal profile from your service permanently",
+      "expected": "ACCOUNT",
+      "predicted": "SUBSCRIPTION",
+      "score": 0.7537
+    },
+    {
+      "text": "Our office needs a separate login for the new employee",
+      "expected": "ACCOUNT",
+      "predicted": "SHIPPING",
+      "score": 0.9231
+    },
+    {
+      "text": "Please merge my duplicate customer profiles",
+      "expected": "ACCOUNT",
+      "predicted": "FEEDBACK",
+      "score": 0.8576
+    },
+    {
+      "text": "I keep getting redirected to the sign in screen",
+      "expected": "ACCOUNT",
+      "predicted": "SUBSCRIPTION",
+      "score": 0.8473
+    },
+    {
+      "text": "Is it possible to move my membership to a different email",
+      "expected": "ACCOUNT",
+      "predicted": "SHIPPING",
+      "score": 0.9412
+    },
+    {
+      "text": "If I back out of tomorrow's booking will I owe a penalty",
+      "expected": "CANCEL",
+      "predicted": "REFUND",
+      "score": 1.0
+    },
+    {
+      "text": "The company kept thirty dollars after I called off the reservation",
+      "expected": "CANCEL",
+      "predicted": "SUBSCRIPTION",
+      "score": 0.9997
+    },
+    {
+      "text": "Can you explain the amount deducted for terminating my booking",
+      "expected": "CANCEL",
+      "predicted": "DELIVERY",
+      "score": 0.5934
+    },
+    {
+      "text": "Before I withdraw from the reservation I need to know what it costs",
+      "expected": "CANCEL",
+      "predicted": "INVOICE",
+      "score": 0.9839
+    },
+    {
+      "text": "Why is there a charge when I decided not to go ahead",
+      "expected": "CANCEL",
+      "predicted": "FEEDBACK",
+      "score": 0.948
+    },
+    {
+      "text": "My booking was cancelled and a penalty appeared on my statement",
+      "expected": "CANCEL",
+      "predicted": "REFUND",
+      "score": 0.9281
+    },
+    {
+      "text": "Do you have a grace period before a cancellation charge applies",
+      "expected": "CANCEL",
+      "predicted": "FEEDBACK",
+      "score": 0.8476
+    },
+    {
+      "text": "I was billed for backing out even though I gave advance notice",
+      "expected": "CANCEL",
+      "predicted": "REFUND",
+      "score": 0.6616
+    },
+    {
+      "text": "How do you calculate what I owe for cancelling a reservation",
+      "expected": "CANCEL",
+      "predicted": "FEEDBACK",
+      "score": 0.448
+    },
+    {
+      "text": "Can somebody from your team phone me this afternoon",
+      "expected": "CONTACT",
+      "predicted": "SUBSCRIPTION",
+      "score": 0.9431
+    },
+    {
+      "text": "Which number can I ring to get assistance",
+      "expected": "CONTACT",
+      "predicted": "REFUND",
+      "score": 0.9531
+    },
+    {
+      "text": "I need a conversation rather than another chatbot message",
+      "expected": "CONTACT",
+      "predicted": "ACCOUNT",
+      "score": 0.6871
+    },
+    {
+      "text": "Can a member of staff reach out to discuss my situation",
+      "expected": "CONTACT",
+      "predicted": "REFUND",
+      "score": 0.5363
+    },
+    {
+      "text": "Is there a direct line to your support team",
+      "expected": "CONTACT",
+      "predicted": "FEEDBACK",
+      "score": 0.9998
+    },
+    {
+      "text": "The delivery estimate says next month and I need it sooner",
+      "expected": "DELIVERY",
+      "predicted": "SHIPPING",
+      "score": 0.8134
+    },
+    {
+      "text": "Do you have a locker collection option instead of home delivery",
+      "expected": "DELIVERY",
+      "predicted": "FEEDBACK",
+      "score": 0.4545
+    },
+    {
+      "text": "The representative was rude throughout our conversation and I'd like to report it",
+      "expected": "FEEDBACK",
+      "predicted": "ACCOUNT",
+      "score": 0.6082
+    },
+    {
+      "text": "Your staff handled my issue brilliantly and deserve recognition",
+      "expected": "FEEDBACK",
+      "predicted": "PAYMENT",
+      "score": 0.4472
+    },
+    {
+      "text": "I expected much better service than I received yesterday",
+      "expected": "FEEDBACK",
+      "predicted": "CONTACT",
+      "score": 0.792
+    },
+    {
+      "text": "Please record my dissatisfaction with how the staff treated me",
+      "expected": "FEEDBACK",
+      "predicted": "ACCOUNT",
+      "score": 0.9639
+    },
+    {
+      "text": "The service experience did not meet the advertised standard",
+      "expected": "FEEDBACK",
+      "predicted": "CANCEL",
+      "score": 0.4616
+    },
+    {
+      "text": "I appreciate the agent who went out of their way to help",
+      "expected": "FEEDBACK",
+      "predicted": "PAYMENT",
+      "score": 0.3738
+    },
+    {
+      "text": "Our accountant needs an itemized document with the tax breakdown",
+      "expected": "INVOICE",
+      "predicted": "ACCOUNT",
+      "score": 0.9718
+    },
+    {
+      "text": "Can you reissue the receipt in my company name",
+      "expected": "INVOICE",
+      "predicted": "SUBSCRIPTION",
+      "score": 0.9498
+    },
+    {
+      "text": "The VAT registration number is missing from the billing document",
+      "expected": "INVOICE",
+      "predicted": "SUBSCRIPTION",
+      "score": 0.8636
+    },
+    {
+      "text": "The billing statement shows the wrong company details",
+      "expected": "INVOICE",
+      "predicted": "SUBSCRIPTION",
+      "score": 0.861
+    },
+    {
+      "text": "Can I get a copy of the purchase receipt for reimbursement",
+      "expected": "INVOICE",
+      "predicted": "REFUND",
+      "score": 0.9998
+    },
+    {
+      "text": "My employer requires a tax document with the line items",
+      "expected": "INVOICE",
+      "predicted": "ACCOUNT",
+      "score": 0.9837
+    },
+    {
+      "text": "Would you amend the address printed on the invoice",
+      "expected": "INVOICE",
+      "predicted": "SHIPPING",
+      "score": 0.6819
+    },
+    {
+      "text": "I checked out with the wrong color and need the blue one instead",
+      "expected": "ORDER",
+      "predicted": "ACCOUNT",
+      "score": 0.9943
+    },
+    {
+      "text": "Can you tell me whether my purchase has been dispatched yet",
+      "expected": "ORDER",
+      "predicted": "DELIVERY",
+      "score": 0.8295
+    },
+    {
+      "text": "Could you add another unit before my purchase is packed",
+      "expected": "ORDER",
+      "predicted": "DELIVERY",
+      "score": 0.9934
+    },
+    {
+      "text": "I want to buy three units for my office but the website is confusing",
+      "expected": "ORDER",
+      "predicted": "DELIVERY",
+      "score": 0.8215
+    },
+    {
+      "text": "The checkout page rejects my debit card even though it has funds",
+      "expected": "PAYMENT",
+      "predicted": "SHIPPING",
+      "score": 0.6568
+    },
+    {
+      "text": "My bank shows two debits for a single checkout",
+      "expected": "PAYMENT",
+      "predicted": "FEEDBACK",
+      "score": 0.5365
+    },
+    {
+      "text": "Can I use two separate cards for one purchase",
+      "expected": "PAYMENT",
+      "predicted": "ACCOUNT",
+      "score": 0.8865
+    },
+    {
+      "text": "The transaction is stuck in pending and I cannot proceed",
+      "expected": "PAYMENT",
+      "predicted": "REFUND",
+      "score": 0.8369
+    },
+    {
+      "text": "Could I settle the amount using a different payment method",
+      "expected": "PAYMENT",
+      "predicted": "SHIPPING",
+      "score": 0.6647
+    },
+    {
+      "text": "The postcode on the parcel is wrong and needs correcting",
+      "expected": "SHIPPING",
+      "predicted": "DELIVERY",
+      "score": 0.7243
+    },
+    {
+      "text": "I moved houses after checking out can you redirect it",
+      "expected": "SHIPPING",
+      "predicted": "DELIVERY",
+      "score": 0.6992
+    },
+    {
+      "text": "Please send my next purchase to my workplace rather than home",
+      "expected": "SHIPPING",
+      "predicted": "INVOICE",
+      "score": 0.3474
+    },
+    {
+      "text": "Can I save a second destination for future purchases",
+      "expected": "SHIPPING",
+      "predicted": "REFUND",
+      "score": 0.7369
+    },
+    {
+      "text": "There is a typo in the street name on my purchase",
+      "expected": "SHIPPING",
+      "predicted": "REFUND",
+      "score": 1.0
+    },
+    {
+      "text": "I'd like to replace the default mailing destination",
+      "expected": "SHIPPING",
+      "predicted": "ACCOUNT",
+      "score": 0.4101
+    },
+    {
+      "text": "Stop sending promotional messages to my inbox",
+      "expected": "SUBSCRIPTION",
+      "predicted": "FEEDBACK",
+      "score": 0.5342
+    },
+    {
+      "text": "I would like to join your monthly email updates",
+      "expected": "SUBSCRIPTION",
+      "predicted": "REFUND",
+      "score": 0.9106
+    },
+    {
+      "text": "The unsubscribe button at the bottom of your emails is broken",
+      "expected": "SUBSCRIPTION",
+      "predicted": "ORDER",
+      "score": 0.7076
+    },
+    {
+      "text": "I am getting too many marketing emails and want them stopped",
+      "expected": "SUBSCRIPTION",
+      "predicted": "INVOICE",
+      "score": 0.7291
+    },
+    {
+      "text": "I've withdrawn consent for promotional emails but they keep arriving",
+      "expected": "SUBSCRIPTION",
+      "predicted": "REFUND",
+      "score": 0.2873
+    },
+    {
+      "text": "Please add my work email to the product announcements list",
+      "expected": "SUBSCRIPTION",
+      "predicted": "DELIVERY",
+      "score": 0.5937
+    },
+    {
+      "text": "I would prefer not to receive future newsletters",
+      "expected": "SUBSCRIPTION",
+      "predicted": "REFUND",
+      "score": 0.7705
+    }
+  ]
+}

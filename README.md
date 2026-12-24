@@ -1,6 +1,6 @@
 # Automated Customer Support Ticket Classification and Routing System
 
-An end-to-end NLP and workflow automation prototype for a customer service desk. It classifies incoming text, estimates priority and sentiment, assigns a department, stores the ticket in SQLite, and provides draft responses for human review.
+An end-to-end NLP and workflow automation prototype for a customer service desk. It classifies incoming text, estimates priority and sentiment, suggests a department and queues tickets for human approval, stores the ticket in SQLite, and provides draft responses for human review.
 
 ## Architecture
 
@@ -16,7 +16,7 @@ flowchart LR
 
 ## Features
 
-- Multinomial Naive Bayes using word and bigram features, with a low-confidence manual-triage threshold.
+- Multinomial Naive Bayes using word and bigram features, with a manual-review default and optional experimental automatic routing.
 - Eleven support categories including payment, account, refund, shipping and invoice.
 - Rule-based urgency and sentiment, with a security escalation override.
 - Ticket history, status transitions, department metrics and searchable API documentation.
@@ -54,9 +54,25 @@ python train.py --data data/bitext.csv
 
 Training removes normalized duplicate inputs, excludes conflicting labels, uses a seeded stratified 80/20 holdout, reports accuracy, macro-F1, per-category precision/recall/F1 and confusion matrix, then saves a final model trained on all retained examples. Restart the API to load the saved model. Artifacts remain local in `artifacts/`.
 
-### Evaluation status
+### Verified evaluation
 
-The 66-example synthetic smoke dataset produced accuracy **36.36%** and macro-F1 **30.30%** on an 11-example holdout (seed 42). This small, deliberately varied fixture is not a performance benchmark. Full Bitext evaluation has not been run in the restricted development environment; run the training commands to obtain actual measurements. The confidence score is an uncalibrated model probability, not a verified probability of correctness. Near-duplicate paraphrases in Bitext may make random holdout scores optimistic.
+| Evaluation | Examples | Accuracy | Macro F1 |
+|---|---:|---:|---:|
+| Bitext random holdout | 4,853 | 99.42% | 99.47% |
+| Bitext token-signature grouped holdout | 4,880 | 99.49% | 99.45% |
+| Independent synthetic tickets | 110 | 48.18% | 46.72% |
+
+The random split training accuracy was 99.67%. Similar training/holdout performance does not show a classic large overfitting gap, but the independent test reveals poor transfer to different language. Token-signature grouping removes word-order duplicates, not all semantic paraphrases. The 110 independent examples are original, synthetic, balanced across the 11 labels, and have no exact normalized overlap with the source corpus (not real customer logs). The model was frozen before this test. Neither result is a production accuracy guarantee.
+
+At scores of 0.55 or higher, independent accuracy was only 53.06% (89.09% coverage). The model score is uncalibrated. **The default is therefore a manual-triage queue**, with a suggested department; staff confirm or change the assignment. Critical security tickets escalate to Security Review. Set TICKET_AUTO_ROUTE=1 only for controlled experimentation; do not use it for live routing without further validation.
+
+Reproduce the tests:
+```shell
+python scripts/evaluate_split.py
+python scripts/evaluate_independent.py
+```
+
+See [split metrics](reports/split_evaluation.json) and [independent metrics](reports/independent_evaluation.json). The 66-example demo fixture is a smoke-test dataset only.
 
 ## Sample request
 
@@ -73,6 +89,7 @@ Submit as POST /tickets. The security rule assigns Critical priority and Securit
 | GET | /tickets | List/filter tickets |
 | GET | /tickets/{id} | Retrieve a ticket |
 | PATCH | /tickets/{id}/status | Change status |
+| PATCH | /tickets/{id}/department | Confirm or change department |
 | POST | /tickets/{id}/draft | Generate optional draft |
 | GET | /stats | Queue metrics |
 

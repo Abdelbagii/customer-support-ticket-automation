@@ -45,7 +45,8 @@ with entry:
                 st.session_state["last_ticket"] = result
                 st.rerun()
     if result := st.session_state.get("last_ticket"):
-        st.success(f"Routed to {result['department']} · {result['priority']}")
+        st.success(f"Queued in {result['department']} · {result['priority']}")
+        st.write(f"Suggested department: {result.get('suggested_department') or result['department']}")
         st.write(f"Category: {result['category']} | Model score: {result['confidence']:.1%} | Sentiment: {result['sentiment']}")
         st.text_area("Suggested reply (review before sending)", result["draft"], key=result["id"])
 with queue:
@@ -57,6 +58,13 @@ with queue:
         selected = st.selectbox("Inspect ticket", tickets, format_func=lambda t: f"{t['subject']} · {t['id'][:8]}")
         st.write(selected["message"])
         st.write(selected["draft"])
+        st.write(f"Suggested department: {selected.get('suggested_department') or selected['department']}")
+        departments = ["Manual Triage", "Account Services", "Billing", "Customer Care", "Logistics", "Marketing", "Order Management", "Returns & Refunds", "Security Review"]
+        suggestion = selected.get("suggested_department") or selected["department"]
+        assigned = st.selectbox("Assign department (human review)", departments, index=departments.index(suggestion) if suggestion in departments else 0)
+        if st.button("Confirm assignment"):
+            if call("PATCH", f"/tickets/{selected['id']}/department", json={"department": assigned}):
+                st.rerun()
         if st.button("Generate suggested reply"):
             draft = call("POST", f"/tickets/{selected['id']}/draft")
             if draft:
